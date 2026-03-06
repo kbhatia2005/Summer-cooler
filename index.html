@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Portable Air Cooler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --pink: #9f2089; --bg: #f8f8ff; --green: #038d63; --text: #333; }
+        * { margin:0; padding:0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
+        body { background: #f0f2f5; padding-bottom: 80px; }
+
+        .header { background: white; padding: 12px 16px; display: flex; justify-content: space-between; position: sticky; top:0; z-index: 100; border-bottom: 1px solid #eee; }
+        .header-left { display: flex; align-items: center; gap: 15px; font-weight: 600; color: var(--text); }
+        
+        /* Slideshow */
+        .slideshow { position: relative; background: white; height: 350px; overflow: hidden; display: flex; align-items: center; }
+        .mySlides { display: none; width: 100%; text-align: center; }
+        .mySlides img { max-height: 320px; max-width: 100%; object-fit: contain; }
+        .dot-container { position: absolute; bottom: 15px; width: 100%; text-align: center; }
+        .dot { height: 7px; width: 7px; background: #ddd; border-radius: 50%; display: inline-block; margin: 0 3px; }
+        .dot.active { background: var(--pink); width: 15px; border-radius: 4px; }
+
+        .white-section { background: white; padding: 16px; margin-bottom: 8px; }
+        .product-name { color: #666; font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+        .price-section { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+        .main-price { font-size: 26px; font-weight: 800; }
+        .mrp { text-decoration: line-through; color: #999; font-size: 14px; }
+        .discount-tag { color: var(--green); font-weight: 700; font-size: 14px; }
+
+        /* Highlights Section (As per your Screenshot) */
+        .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .section-title h2 { font-size: 16px; font-weight: 700; color: #333; }
+        .copy-link { color: var(--pink); font-weight: 700; font-size: 13px; cursor: pointer; }
+        .highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .h-label { color: #999; font-size: 12px; margin-bottom: 2px; }
+        .h-value { color: #333; font-size: 14px; font-weight: 500; }
+
+        /* Trust Badges (The 3 Icons from Screenshot) */
+        .trust-badges { display: flex; justify-content: space-around; border-top: 1px solid #eee; padding-top: 15px; }
+        .badge-item { text-align: center; flex: 1; }
+        .badge-item img { height: 35px; margin-bottom: 5px; }
+        .badge-item p { font-size: 10px; font-weight: 600; color: #555; line-height: 1.2; }
+
+        /* Additional Details Dropdown */
+        .dropdown { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-top: 1px solid #eee; margin-top: 15px; cursor: pointer; }
+        .dropdown span { font-size: 15px; font-weight: 700; color: #333; }
+
+        /* Bottom Buttons */
+        .footer-btns { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 10px 16px; display: flex; gap: 12px; border-top: 1px solid #eee; z-index: 200; }
+        .btn-cart { flex: 1; border: 1px solid #ddd; padding: 12px; border-radius: 4px; font-weight: 700; background: white; color: #333; }
+        .btn-buy { flex: 1; background: var(--pink); color: white; padding: 12px; border-radius: 4px; font-weight: 700; border: none; font-size: 16px; }
+
+        /* Address Drawer */
+        #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; }
+        #drawer { position: fixed; bottom: -100%; left: 0; right: 0; background: white; z-index: 1001; transition: 0.4s; border-radius: 16px 16px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        #drawer.active { bottom: 0; }
+        .input-field { width: 100%; border: none; border-bottom: 2px solid #f0f0f0; padding: 12px 5px; margin-bottom: 15px; outline: none; font-size: 15px; }
+        .input-field:focus { border-bottom-color: var(--pink); }
+
+        /* Success Page */
+        #success { display: none; position: fixed; inset: 0; background: white; z-index: 2000; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+        .success-icon { font-size: 60px; color: var(--green); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-left"><i class="fa-solid fa-arrow-left"></i> Product Details</div>
+        <div class="header-icons">
+            <i class="fa-solid fa-magnifying-glass" style="margin-right:15px"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+
+    <div class="slideshow">
+        <div class="mySlides fade"><img src="images/coller1.jpeg"></div>
+        <div class="mySlides fade"><img src="images/cooler2.jpeg"></div>
+        <div class="mySlides fade"><img src="images/cooler3.jpeg"></div>
+        <div class="dot-container">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+    </div>
+
+    <div class="white-section">
+        <p class="product-name">Mini Air Cooler with Pull-Out Water Tray | Energy Efficient Table Cooling Fan | Portable Cooler for Bedroom & Work Desk</p>
+        <div class="price-section">
+            <span class="main-price">₹699</span>
+            <span class="mrp">₹999</span>
+            <span class="discount-tag">30% off</span>
+        </div>
+        <div style="background:#f0f4ff; color:#3b5998; display:inline-block; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:700; margin-top:8px;">
+            Free Delivery
+        </div>
+    </div>
+
+    <div class="white-section">
+        <div class="section-title">
+            <h2>Product Highlights</h2>
+            <span class="copy-link">COPY</span>
+        </div>
+        <div class="highlight-grid">
+            <div><p class="h-label">Color</p><p class="h-value">Multicolor</p></div>
+            <div><p class="h-label">Number Of Blades</p><p class="h-value">1</p></div>
+            <div><p class="h-label">Net Quantity (N)</p><p class="h-value">Pack Of 1</p></div>
+            <div><p class="h-label">Material</p><p class="h-value">Plastic</p></div>
+        </div>
+
+        <div class="dropdown">
+            <span>Additional Details</span>
+            <i class="fa-solid fa-chevron-down text-gray-400"></i>
+        </div>
+
+        <div class="trust-badges">
+            <div class="badge-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2331/2331941.png">
+                <p>Free Cash on<br>Delivery</p>
+            </div>
+            <div class="badge-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/1585/1585149.png">
+                <p>7 Days Easy<br>Returns</p>
+            </div>
+            <div class="badge-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/1162/1162250.png">
+                <p>Lowest Price<br>Guaranteed</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-btns">
+        <button class="btn-cart" onclick="openOrder()">Add to Cart</button>
+        <button class="btn-buy" onclick="openOrder()">Buy Now</button>
+    </div>
+
+    <div id="overlay" onclick="closeOrder()"></div>
+    <div id="drawer">
+        <h3 style="margin-bottom:20px; font-size:18px">Shipping Address</h3>
+        <form id="orderForm">
+            <input type="text" name="Name" class="input-field" placeholder="Full Name" required>
+            <input type="tel" name="Phone" class="input-field" placeholder="Phone Number" required>
+            <input type="text" name="Pincode" class="input-field" placeholder="Pincode" required>
+            <div style="display:flex; gap:10px">
+                <input type="text" name="City" class="input-field" placeholder="City" required>
+                <input type="text" name="State" class="input-field" placeholder="State" required>
+            </div>
+            <textarea name="Address" class="input-field" placeholder="House No, Building, Road, Area" style="height:80px" required></textarea>
+            
+            <div style="background:#f7f7f7; padding:15px; border-radius:8px; margin-top:10px">
+                <p style="font-size:12px; color:#666">Total Amount</p>
+                <p style="font-size:22px; font-weight:800">₹699 <span style="font-size:12px; color:var(--green)">(COD)</span></p>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-buy" style="width:100%; margin-top:15px">CONFIRM ORDER</button>
+        </form>
+    </div>
+
+    <div id="success">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2 style="font-size:24px; margin-bottom:10px">Order Confirmed!</h2>
+        <p style="color:#666; margin-bottom:30px; line-height:1.6">
+            Thank you! Your order has been placed.<br><br>
+            Our team will <b>call you within 1 hour</b> to verify your details. Delivery takes 5-7 business days.
+        </p>
+       
+    </div>
+
+    <script>
+        // Slideshow
+        let slideIndex = 0;
+        const slides = document.getElementsByClassName("mySlides");
+        const dots = document.getElementsByClassName("dot");
+        function showSlides() {
+            for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+            for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+            slideIndex++; if (slideIndex > slides.length) slideIndex = 1;
+            slides[slideIndex-1].style.display = "block";
+            dots[slideIndex-1].className += " active";
+            setTimeout(showSlides, 3000);
+        }
+        showSlides();
+
+        function openOrder() { document.getElementById('overlay').style.display='block'; document.getElementById('drawer').classList.add('active'); }
+        function closeOrder() { document.getElementById('overlay').style.display='none'; document.getElementById('drawer').classList.remove('active'); }
+
+        // Form Submit
+        const form = document.getElementById('orderForm');
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Placing Order...";
+            btn.disabled = true;
+
+            fetch('https://sheetdb.io/api/v1/etu6sd4zy4rpp', {
+                method: 'POST',
+                body: new FormData(form),
+            })
+            .then(() => {
+                document.getElementById('success').style.display = 'flex';
+                window.scrollTo(0,0);
+            })
+            .catch(() => {
+                alert("Connection Error. Try again.");
+                btn.innerText = "CONFIRM ORDER";
+                btn.disabled = false;
+            });
+        };
+    </script>
+</body>
+</html>

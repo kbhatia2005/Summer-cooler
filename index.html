@@ -212,9 +212,16 @@ src="https://www.facebook.com/tr?id=895117390006843&ev=PageView&noscript=1"
                 body: new FormData(form),
             })
             .then(() => {
-                document.getElementById('success').style.display = 'flex';
-                window.scrollTo(0,0);
-            })
+        // 🔥 YE LINE ZAROORI HAI: Meta ko batane ke liye ki Order aa gaya!
+        fbq('track', 'Lead', {
+            content_name: 'Mini Portable Air Cooler',
+            value: 699,
+            currency: 'INR'
+        });
+
+        document.getElementById('success').style.display = 'flex';
+        window.scrollTo(0,0);
+    })
             .catch(() => {
                 alert("Connection Error. Try again.");
                 btn.innerText = "CONFIRM ORDER";
